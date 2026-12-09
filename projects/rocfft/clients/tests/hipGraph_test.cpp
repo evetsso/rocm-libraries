@@ -391,10 +391,12 @@ void hipGraphTest_execute(size_t N, bool expect_work_memory)
     compare_data_exact_match<rocfft_complex<float>>(other_stream, host_mem_out, device_mem_out);
 
     ASSERT_EQ(hipGraphInstantiate(&graph_exec, graph, NULL, NULL, 0), hipSuccess);
-    ASSERT_EQ(hipGraphDestroy(graph), hipSuccess);
 
     for(size_t i = 0; i < num_graph_launches; ++i)
         ASSERT_EQ(hipGraphLaunch(graph_exec, stream), hipSuccess);
+
+    ASSERT_EQ(hipGraphExecDestroy(graph_exec), hipSuccess);
+    ASSERT_EQ(hipGraphDestroy(graph), hipSuccess);
 
     ASSERT_EQ(hipStreamSynchronize(stream), hipSuccess);
     stream.free();
