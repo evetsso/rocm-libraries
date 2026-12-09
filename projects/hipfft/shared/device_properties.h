@@ -61,7 +61,8 @@ static bool check_any_devices_visible()
 // If no devices are found, return empty string
 static std::string get_curr_gcn_arch_name()
 {
-    if(!check_any_devices_visible())
+    static bool any_devices_visible = check_any_devices_visible();
+    if(!any_devices_visible)
         return "";
 
     auto        dev_prop       = get_curr_device_prop();
