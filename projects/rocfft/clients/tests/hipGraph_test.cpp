@@ -295,8 +295,8 @@ void hipGraphTest_execute(size_t N, bool expect_work_memory)
             GTEST_SKIP() << "memory pool unsupported for execute-time auto-allocation";
     }
 
-    hipGraph_t     graph      = nullptr;
-    hipGraphExec_t graph_exec = nullptr;
+    hipGraph_wrapper_t     graph;
+    hipGraphExec_wrapper_t graph_exec;
 
     size_t seed = 100;
 
@@ -384,13 +384,13 @@ void hipGraphTest_execute(size_t N, bool expect_work_memory)
     // increment counter
     offset_device_data_real<size_t>(stream, 1, N, counter_ptr);
 
-    ASSERT_EQ(hipStreamEndCapture(stream, &graph), hipSuccess);
+    ASSERT_EQ(graph.alloc_with_err(stream), hipSuccess);
 
     // make sure no actual work has been done for
     // the captured stream before graph execution
     compare_data_exact_match<rocfft_complex<float>>(other_stream, host_mem_out, device_mem_out);
 
-    ASSERT_EQ(hipGraphInstantiate(&graph_exec, graph, NULL, NULL, 0), hipSuccess);
+    ASSERT_EQ(graph_exec.alloc_with_err(graph, nullptr, nullptr, 0), hipSuccess);
 
     for(size_t i = 0; i < num_graph_launches; ++i)
         ASSERT_EQ(hipGraphLaunch(graph_exec, stream), hipSuccess);
