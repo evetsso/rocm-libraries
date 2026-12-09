@@ -1,5 +1,5 @@
 /******************************************************************************
-* Copyright (C) 2016 - 2023 Advanced Micro Devices, Inc. All rights reserved.
+* Copyright (C) 2016 - 2026 Advanced Micro Devices, Inc. All rights reserved.
 *
 * Permission is hereby granted, free of charge, to any person obtaining a copy
 * of this software and associated documentation files (the "Software"), to deal
@@ -498,7 +498,7 @@ static void insert_default_entry(const FMKey&     def_key,
     // Handle the case where this function is called within the AOT Stockham function
     // pool build process. AOT kernels will always have gfx_generic as arch name, so
     // skip retreiving device properties in this case.
-    auto is_device_visible = check_any_devices_visible();
+    static auto is_device_visible = check_any_devices_visible();
 
     // Specifically add the current device's max LDS size if not a generic arch entry.
     def_key_with_lds.lds_size_bytes
@@ -529,7 +529,7 @@ static void insert_default_entry(const PPFMKey&   def_key,
     // Handle the case where this function is called within the AOT Stockham function
     // pool build process. AOT kernels will always have gfx_generic as arch name, so
     // skip retrieving device properties in this case.
-    auto is_device_visible = check_any_devices_visible();
+    static auto is_device_visible = check_any_devices_visible();
 
     // Specifically add the current device's max LDS size if not a generic arch entry.
     def_key_with_lds.lds_size_bytes

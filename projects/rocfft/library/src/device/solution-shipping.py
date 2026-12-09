@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (C) 2021 - 2025 Advanced Micro Devices, Inc. All rights reserved.
+# Copyright (C) 2021 - 2026 Advanced Micro Devices, Inc. All rights reserved.
 #
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
@@ -96,7 +96,7 @@ class KernelConfig(BaseNode):
         return kc
 
 
-@name_args(['key', 'meta'])
+@name_args(['key', 'arch', 'meta'])
 class FMKey(BaseNode):
 
     def __str__(self):
@@ -109,6 +109,7 @@ class FMKey(BaseNode):
         k += ', StrToComputeScheme("' + str(self.key['scheme']) + '")'
         k += ', StrToSBRCTransType("' + str(self.key['sbrc_trans']) + '")'
         k += ', ' + str(KernelConfig(self.key['kernelConfig']))
+        k += ', "' + self.arch + '"'
         k += ')'
         return k
 
@@ -168,7 +169,7 @@ def generate_solution_map(solutions):
         # Check if it has .kernel_key field
         populate += Assign(
             str(var_solution) + '.kernel_key',
-            FMKey(kernel_key)
+            FMKey(kernel_key, arch)
             if kernel_key is not None else 'FMKey::EmptyFMKey()')
 
         # SOL_INTERNAL_NODE or SOL_LEAF_NODE or SOL_DUMMY
