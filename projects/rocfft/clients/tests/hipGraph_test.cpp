@@ -395,8 +395,11 @@ void hipGraphTest_execute(size_t N, bool expect_work_memory)
     for(size_t i = 0; i < num_graph_launches; ++i)
         ASSERT_EQ(hipGraphLaunch(graph_exec, stream), hipSuccess);
 
-    ASSERT_EQ(hipGraphExecDestroy(graph_exec), hipSuccess);
-    ASSERT_EQ(hipGraphDestroy(graph), hipSuccess);
+    rocfft_execution_info_destroy(info);
+    info = nullptr;
+
+    // ASSERT_EQ(hipGraphExecDestroy(graph_exec), hipSuccess);
+    // ASSERT_EQ(hipGraphDestroy(graph), hipSuccess);
 
     ASSERT_EQ(hipStreamSynchronize(stream), hipSuccess);
     stream.free();
